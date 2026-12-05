@@ -1,0 +1,7 @@
+TPU 95A / M3x25 / v3 derivative
+P01-P08 assembly as PETG v3. Print cavity upward; flip for use.
+Two plates, 4 parts each, 18 mm minimum bounding-box gap.
+Barbs: nominal 1 mm raised from local base, socket clearance 0.35 mm; collars added.
+Stops mirrored across Y; original hinge meshes unchanged.
+All eight individual meshes watertight, one connected component. Physical fit, stop angle, and slicer supports not verified.
+Source model.scad uses RULER_01.stl and RULER_02.stl.
