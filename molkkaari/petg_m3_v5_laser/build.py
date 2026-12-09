@@ -177,6 +177,10 @@ def wire_open(x0, x1, ytop):
     """端板(とカラー)の下側を前後の壁の内側いっぱいまで開けて配線を通す"""
     return cube([x1 - x0, ytop + 16.5, 13.2], [x0, -16.5, -11.1])
 
+def back_notch(x0, x1):
+    """背面(+Z)の壁の下に配線の出入口 (地面から5mm)"""
+    return cube([x1 - x0, 5.5, 4.0], [x0, -16.5, 1.5])
+
 def build_part(i):
     m = part(i)
     if not LASER:
@@ -187,11 +191,18 @@ def build_part(i):
         for f in c: m = m - f
         m = m - wire_open(116, 134, Y_SOCKET_END)
     elif i == 6:
-        a, c = laser_feats(XL_C, exit_cable=True)
+        a, c = laser_feats(XL_C)
         a = [mx(f) for f in a]; c = [mx(f) for f in c]
         for f in a: m = m + f
         for f in c: m = m - f
         m = m - wire_open(-134, -116, Y_SOCKET_END)
+        m = m - back_notch(-26, -17)          # ヒンジ手前で背面から外へ(ヒンジは外側を回る)
+    elif i == 7:
+        m = m - back_notch(17, 26)            # ヒンジの先で背面から中へ
+        m = m - wire_open(116, 134, Y_SOCKET_END)
+    elif i == 8:
+        m = m - wire_open(131, 136, Y_PEG_END)
+        m = m - wire_open(248, 254, Y_PEG_END)   # 翼の先端からバッテリーへ(右後方)
     elif i == 4:
         m = m - wire_open(131, 136, Y_PEG_END) - wire_open(249, 264, Y_PEG_END)   # 端板と中央ブロックのトンネル
     elif i == 5:
