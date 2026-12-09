@@ -4,6 +4,8 @@
 
 **状態：CADのみ。実機未検証。** まず中央プレートを印刷し、ピンのはまり具合とレーザーの収まりを確認すること。
 
+![全体図](overview.png)
+
 ## v4（TPU）からの変更
 
 - `model.scad` をPython（manifold3d）に移植。TPU用の設定で作ったときにv4のSTLと体積・寸法が一致することを確認済み（`python3 build.py --check-v4`）。
