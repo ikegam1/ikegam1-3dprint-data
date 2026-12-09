@@ -1,0 +1,110 @@
+{
+  "device": "Flashforge Adventurer 5M",
+  "material": "PETG",
+  "nozzle_mm": 0.4,
+  "plate_count_regular_printed": 15,
+  "plate_count_arrow_printed": 1,
+  "plates_total_printed": 16,
+  "plate_count_regular_used": 14,
+  "plate_count_arrow_used": 1,
+  "plates_total_used": 15,
+  "spare_regular_plates": 1,
+  "part_length_mm": 220.0,
+  "rigid_material_total_used_mm": 3300.0,
+  "cord_gap_total_target_mm": 200.0,
+  "cord_connections": 14,
+  "average_gap_guide_mm": 14.285714285714286,
+  "gap_in_STL_is_fixed": false,
+  "straight_assy_target_length_mm": 3500.0,
+  "string_gap_cannot_be_guaranteed_from_STL": true,
+  "physical_calibration_required": true,
+  "body_width_mm": 9.0,
+  "end_max_width_mm": 10.0,
+  "arrow_max_width_mm": 10.4,
+  "main_thickness_mm": 2.0,
+  "hole_end_thickness_mm": 2.8,
+  "hole_diameter_mm": 3.8,
+  "typical_cord_diameter_mm": "1.5–2.0",
+  "first_hole_offset_mm": 9.0,
+  "second_hole_offset_regular_mm": 9.0,
+  "second_hole_offset_arrow_mm": 21.0,
+  "support": "OFF; none modeled",
+  "build_plate_mm": [
+    220,
+    220
+  ],
+  "large_models": [
+    {
+      "file": "01_regular_ONE_print_ready.stl",
+      "separate_plates": 1,
+      "xyz_size_mm": [
+        161.22,
+        161.22,
+        2.8
+      ],
+      "min_bed_edge_margin_mm": 29.39,
+      "watertight": true,
+      "all_on_build_plate": true,
+      "bytes": 54684,
+      "parts_volumes_mm3": [
+        4285.89
+      ]
+    },
+    {
+      "file": "02_arrow_ONE_print_ready.stl",
+      "separate_plates": 1,
+      "xyz_size_mm": [
+        158.745,
+        158.745,
+        2.8
+      ],
+      "min_bed_edge_margin_mm": 30.63,
+      "watertight": true,
+      "all_on_build_plate": true,
+      "bytes": 56884,
+      "parts_volumes_mm3": [
+        4133.83
+      ]
+    },
+    {
+      "file": "03_BUNDLE_4_REGULAR_print_3_times.stl",
+      "separate_plates": 4,
+      "xyz_size_mm": [
+        203.647,
+        203.647,
+        2.8
+      ],
+      "min_bed_edge_margin_mm": 8.18,
+      "watertight": true,
+      "all_on_build_plate": true,
+      "bytes": 218484,
+      "parts_volumes_mm3": [
+        4285.89,
+        4285.89,
+        4285.89,
+        4285.89
+      ]
+    },
+    {
+      "file": "04_FINAL_3_REGULAR_1_ARROW_print_once.stl",
+      "separate_plates": 4,
+      "xyz_size_mm": [
+        203.647,
+        201.172,
+        2.8
+      ],
+      "min_bed_edge_margin_mm": 8.18,
+      "watertight": true,
+      "all_on_build_plate": true,
+      "bytes": 220684,
+      "parts_volumes_mm3": [
+        4285.89,
+        4285.89,
+        4285.89,
+        4133.83
+      ]
+    }
+  ],
+  "mechanical_strength_tested": false,
+  "main_warning": "Print 16 exact 220mm plates, use 15 including arrow. Cord gaps adjustable: total 200mm over 14 gaps. Actual 3500mm requires tape calibration after tying."
+}
