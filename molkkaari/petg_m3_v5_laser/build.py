@@ -170,9 +170,12 @@ def laser_feats(xl, exit_cable=False):
         cut.append(cube([8, 6, 4], [xl + 25, -16.5, 1.5]))   # 背面下のケーブル出口
     return add, cut
 
-def wire_notch(x0, x1):
-    """端板の下の配線の通り道(ピン・カラーより下)"""
-    return cube([x1 - x0, 4.6, 6], [x0, -16.5, -3])
+Y_PEG_END = -9.6     # ピン側の端板: ピン(下端-9)より下を開ける
+Y_SOCKET_END = -10.8 # ソケット側の端板とカラー: ソケット(下端-9.3)の下に1.5mm残して開ける
+
+def wire_open(x0, x1, ytop):
+    """端板(とカラー)の下側を前後の壁の内側いっぱいまで開けて配線を通す"""
+    return cube([x1 - x0, ytop + 16.5, 13.2], [x0, -16.5, -11.1])
 
 def build_part(i):
     m = part(i)
@@ -182,17 +185,17 @@ def build_part(i):
         a, c = laser_feats(XL_B)
         for f in a: m = m + f
         for f in c: m = m - f
-        m = m - wire_notch(129, 134)
+        m = m - wire_open(116, 134, Y_SOCKET_END)
     elif i == 6:
         a, c = laser_feats(XL_C, exit_cable=True)
         a = [mx(f) for f in a]; c = [mx(f) for f in c]
         for f in a: m = m + f
         for f in c: m = m - f
-        m = m - wire_notch(-134, -129)
+        m = m - wire_open(-134, -116, Y_SOCKET_END)
     elif i == 4:
-        m = m - wire_notch(131, 137) - wire_notch(249, 264)
+        m = m - wire_open(131, 136, Y_PEG_END) - wire_open(249, 264, Y_PEG_END)   # 端板と中央ブロックのトンネル
     elif i == 5:
-        m = m - wire_notch(-254, -249) - wire_notch(-137, -131)
+        m = m - wire_open(-254, -236, Y_SOCKET_END) - wire_open(-136, -131, Y_PEG_END)
     return m
 
 def print_orient(m):
