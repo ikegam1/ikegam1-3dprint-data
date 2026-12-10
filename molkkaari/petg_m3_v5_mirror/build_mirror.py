@@ -105,6 +105,30 @@ def carrier():
     c = c - cube([5.8, 2.7, 10], [-2.9, 9.8, -0.1])
     return c, ang
 
+# ---------- P08: 14500電池の区画とスイッチ ----------
+BAT_R = 7.0 + 0.15          # 14500 (直径14mm)
+BAT_Y, BAT_Z = 5.9, -5.1     # 電池の中心(天井から吊るす)
+BAY_X0, BAY_X1 = 172.0, 249.5
+BULGE = 1.2                  # 前面側(スキットル側)へのふくらみ
+
+def battery_bay():
+    add, cut = [], []
+    # 前面の壁を外へ1.2mmふくらませる(端は斜めにすりつけ)
+    add.append(Manifold.batch_hull([cube([252.8 - 2 - (BAY_X0 + 2), 32, BULGE + 0.1], [BAY_X0 + 2, -16, -13.5 - BULGE]),
+                                    cube([252.8 - (BAY_X0 - 5), 32, 0.1], [BAY_X0 - 5, -16, -13.55])]))
+    cut.append(cube([BAY_X1 - BAY_X0, 30.1, BULGE + 0.1], [BAY_X0, -16.5, -11.1 - BULGE]))   # 内側も広げる(幅14.4)
+    # 電池を下からパチンとはめるクリップ2個(天井から)
+    for x0 in (180.0, 216.0):
+        clip = cube([6, 13.7 - (BAT_Y - BAT_R - 1.4), 14.5], [x0, BAT_Y - BAT_R - 1.4, -12.35])
+        clip = clip - xcyl(BAT_R, x0 - 1, x0 + 7, BAT_Y, BAT_Z)
+        clip = clip - cube([8, BAT_Y + 17, 12.0], [x0 - 1, -17, BAT_Z - 6.0])   # 下の口(電池より2mm狭い)
+        add.append(clip)
+    # スイッチ(小型ロッカー KCD11: 取付穴 13.5×8.5mm)を天面に
+    sx0 = 152.0
+    cut.append(cube([13.5, 4, 8.5], [sx0, 12, BAT_Z - 4.25]))
+    cut.append(cube([19.5, 0.8 + 0.1, 13.2], [sx0 - 3, 13.6 - 0.1, -11.1]))         # 天面を内側から1.6mmに
+    return add, cut
+
 def build_part(i):
     m = part(i)
     if i in (3, 6):
@@ -121,7 +145,10 @@ def build_part(i):
     elif i == 7:
         m = m - back_notch(17, 26) - wire_open(116, 134, Y_SOCKET_END)
     elif i == 8:
-        m = m - wire_open(131, 136, Y_PEG_END) - wire_open(248, 254, Y_PEG_END)
+        m = m - wire_open(131, 136, Y_PEG_END)
+        a, c = battery_bay()
+        for f in a: m = m + f
+        for f in c: m = m - f
     elif i == 4:
         m = m - wire_open(131, 136, Y_PEG_END) - wire_open(249, 264, Y_PEG_END)
     elif i == 5:
