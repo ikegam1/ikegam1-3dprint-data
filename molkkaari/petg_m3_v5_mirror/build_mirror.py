@@ -146,6 +146,7 @@ def build_part(i):
         m = m - back_notch(17, 26) - wire_open(116, 134, Y_SOCKET_END)
     elif i == 8:
         m = m - wire_open(131, 136, Y_PEG_END)
+        m = m - wire_open(248, 254, Y_PEG_END)   # 翼の先端のケーブル出口(外部電源用の予備)
         a, c = battery_bay()
         for f in a: m = m + f
         for f in c: m = m - f
