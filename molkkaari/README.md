@@ -6,6 +6,7 @@ Flashforge Adventurer 5M（220×220×220mm）を想定したPETG向け設計で�
 
 | フォルダ | 内容 | 状態 |
 |---|---|---|
+| [petg_m3_v5_mirror](petg_m3_v5_mirror/) | v5のミラー版（レーザーを空洞内に寝かせ、回転ミラー台で前へ。前への突出なし） | **比較用試作・CADのみ** |
 | [petg_m3_v5_laser](petg_m3_v5_laser/) | TPU v4（空洞下向き・M3ヒンジ）をPETG用に直し、中央にレーザー内蔵、配線は右背面から | **試作・CADのみ**（本命） |
 | [laser_center_v2](laser_center_v2/) | body_v2.3の中央2本を置き換えるレーザー照射機能付き版（先端が前に約20mm出る、配線内蔵、ケーブルは02側背面から） | **試作・CADのみ**、テスト片から確認 |
 | [laser_center_v1](laser_center_v1/) | 鏡で前方へ照射する旧案 | v2に置き換え |
