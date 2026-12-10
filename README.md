@@ -15,6 +15,7 @@
 | 鉄モル trophy (Grand Championship 2026) | [tetsumo_trophy/](tetsumo_trophy/) | Winner trophy at 1.2× (2026-11-20): the おおみそCUP hand base with new text, plus a two-part hex dumbbell and fit test pieces; not yet test-printed |
 | Mölkkaari | [molkkaari/](molkkaari/) | Body, 3.5 m measuring rule prototypes, angle covers for wooden frames, legacy center extension adapters; STL, design sources, assembly images and instructions. Prototypes |
 | 3.5 m measuring rule (new joint system) | [measure-3p5m/](measure-3p5m/) | Prototype record (v13 etc.); **under physical testing, not a finished design** |
+| Mölkkaari PETG M3 v5 mirror version | [molkkaari/petg_m3_v5_mirror/](molkkaari/petg_m3_v5_mirror/) | Lasers lie inside, adjustable mirror carriers turn beams forward; nothing sticks out (2026-12-10); CAD only, for comparison |
 | Mölkkaari PETG M3 v5 with lasers | [molkkaari/petg_m3_v5_laser/](molkkaari/petg_m3_v5_laser/) | TPU v4 ported to PETG (no barbs), lasers in center boards, cable out right back (2026-12-09); CAD only |
 | Mölkkaari with built-in lasers (v2.3 based) | [molkkaari/laser_center_v2/](molkkaari/laser_center_v2/) | Replaces body_v2.3 center bars; laser tips stick out ~20 mm, wiring inside (2026-12-09); CAD only. Mirror version v1 superseded |
 | 3.5 m laser gauge v2 (slim) | [laser-gauge-3p5m/v2.0/](laser-gauge-3p5m/v2.0/) | Slim rail with laser boxes at both ends, all parts on one plate (2026-12-09); CAD only, not yet printed |
